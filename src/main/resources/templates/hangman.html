@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Hangman</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 450px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #555;
+            margin: 15px 0;
+        }
+
+        .word {
+            font-size: 25px;
+            letter-spacing: 1px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .lives {
+            color: #e74c3c;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        input[type="text"] {
+            width: 80%;
+            padding: 15px;
+            font-size: 18px;
+            border: 2px solid #4facfe;
+            border-radius: 15px;
+            outline: none;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #00c6ff;
+            box-shadow: 0 0 10px rgba(0, 198, 255, 0.5);
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 15px 35px;
+            font-size: 18px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            color: white;
+            background: linear-gradient(135deg, #36d1dc, #5b86e5);
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(91, 134, 229, 0.4);
+        }
+
+        .hangman-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: #27ae60;
+        }
+        .back-form {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            margin: 0;
+            padding: 0;
+            z-index: 9999;
+        }
+
+        .back-btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 12px;
+
+            font-size: 25px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+
+            background: linear-gradient(135deg, #ff512f, #dd2476);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+
+            transition: 0.25s ease;
+            text-transform: uppercase;
+        }
+
+        .back-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 15px #ff4da6;
+        }
+
+        .back-btn:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+
+<body>
+<form action="/" class="back-form">
+    <button type="submit" class="back-btn">BACK</button>
+</form>
+
+<div class="container">
+
+    <h1>🎮 Hangman Game</h1>
+
+    <form th:unless="${start}" action="/hangmanForm" method="post">
+        <button type="submit">Start Game</button>
+    </form>
+
+    <form th:if="${start}" action="/hangman" method="post">
+
+        <h2>
+            Lives:
+            <span class="lives" th:text="${lives}"></span>
+            ❤️
+        </h2>
+
+        <h2 class="word" th:text="${hang}"></h2>
+
+        <input type="text" name="word" placeholder="Enter a letter or word">
+
+        <br>
+
+        <h2 class="hangman-text" th:text="${hangman}"></h2>
+
+        <button th:if="${!restart}" type="submit">Guess</button>
+
+    </form>
+
+    <form th:if="${restart}" action="/restart" method="post">
+        <button type="submit">Restart</button>
+    </form>
+
+
+</div>
+
+</body>
+</html>

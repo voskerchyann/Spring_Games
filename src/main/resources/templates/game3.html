@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chinga Chung</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            width: 450px;
+            padding: 40px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        h3 {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        button {
+            flex: 1;
+            padding: 18px;
+            border: none;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-5px);
+        }
+
+        .rock {
+            background: #ff7675;
+            color: white;
+        }
+
+        .scissors {
+            background: #fdcb6e;
+            color: white;
+        }
+
+        .paper {
+            background: #55efc4;
+            color: white;
+        }
+
+        .result-box {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f5f6fa;
+            border-radius: 15px;
+        }
+
+        .result-box p {
+            font-size: 18px;
+            color: #333;
+        }
+
+        .result-box h2 {
+            color: #0984e3;
+        }
+
+        .emoji {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .back-form {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            margin: 0;
+            padding: 0;
+            z-index: 9999;
+        }
+
+        .back-btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 12px;
+
+            font-size: 25px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+
+            background: linear-gradient(135deg, #ff512f, #dd2476);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+
+            transition: 0.25s ease;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+<form action="/" class="back-form">
+    <button type="submit" class="back-btn">BACK</button>
+</form>
+<div class="container">
+
+    <div class="emoji">✊ ✌️ ✋</div>
+
+    <h1>Chinga Chung</h1>
+    <h3>Yntrir ev haxtir hamakargin!</h3>
+
+    <form action="/play" method="post">
+        <div class="buttons">
+
+            <button class="rock"
+                    type="submit"
+                    name="userMove"
+                    value="qar">
+                ✊<br>Qar
+            </button>
+
+            <button class="scissors"
+                    type="submit"
+                    name="userMove"
+                    value="mkrat">
+                ✌️<br>Mkrat
+            </button>
+
+            <button class="paper"
+                    type="submit"
+                    name="userMove"
+                    value="tuxt">
+                ✋<br>Tuxt
+            </button>
+
+        </div>
+    </form>
+
+    <div class="result-box" th:if="${result != null}">
+
+        <p>
+            <strong>Duq yntrel eq:</strong>
+            <span th:text="${userMove}"></span>
+        </p>
+
+        <p>
+            <strong>Hamakargy yntrel e:</strong>
+            <span th:text="${comp}"></span>
+        </p>
+
+        <h2 th:text="${result}"></h2>
+
+    </div>
+
+</div>
+
+</body>
+</html>
